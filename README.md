@@ -1,0 +1,109 @@
+# uiautomator2-manina
+
+English | [简体中文](https://github.com/Manina-AI/uiautomator2-manina/blob/main/README.zh-CN.md)
+
+Find and tap Android elements in [uiautomator2](https://github.com/openatx/uiautomator2) by describing them in plain language:
+
+```python
+from uiautomator2_manina import Manina
+
+m = Manina(d)
+m.click("blue Login button")
+```
+
+The plugin takes a screenshot with `d.screenshot()`, asks the [Manina](https://manina.ai/llm) phone-use model where the element is, and taps it with `d.click(x, y)`.
+
+<p align="center"><img src="https://raw.githubusercontent.com/Manina-AI/uiautomator2-manina/main/docs/demo.gif" width="270" alt="Settings and Calculator driven by description"></p>
+
+## Why
+
+uiautomator2 selectors (`text`, `resourceId`, `description`, XPath) only reach what the app exposes in its view hierarchy. Its issue tracker keeps running into targets that are not there ([#979](https://github.com/openatx/uiautomator2/issues/979) WebView, [#868](https://github.com/openatx/uiautomator2/issues/868) mini programs and H5, [#1099](https://github.com/openatx/uiautomator2/issues/1099) obfuscated controls, [#902](https://github.com/openatx/uiautomator2/issues/902) image matching false positives). On a real phone we found four kinds:
+
+- **Icon-only buttons** with no text, content-desc, resource-id or Flutter semantics label.
+- **Links inside a sentence** ("I agree to the 《User Agreement》 and 《Privacy Policy》"): one TextView, so a selector taps its middle and can open the wrong page.
+- **Merged WebView nodes**: a link and its header become one node.
+- **Canvases and charts**: the whole chart or game is one node.
+
+Describe what you see instead. Where a selector already works, keep using it: it is faster and free.
+
+## Quick start
+
+1. Install
+
+   ```sh
+   pip install uiautomator2-manina
+   ```
+
+2. Get an API key at [manina.ai/account/api-keys](https://manina.ai/account/api-keys) (new accounts get $1 of free credit) and set it
+
+   ```sh
+   export MANINA_API_KEY=...
+   ```
+
+3. Use it
+
+   ```python
+   import uiautomator2 as u2
+   from uiautomator2_manina import Manina
+
+   d = u2.connect()
+   m = Manina(d)
+
+   m.click("Settings app icon")
+   m.click("About phone", timeout=5)          # wait up to 5 s for it to appear
+   if m.exists("Allow button in the permission dialog"):
+       m.click("Allow button in the permission dialog")
+
+   hit = m.locate("search field at the top")  # Hit or None
+   print(hit.center, hit.box, hit.present_prob)
+   ```
+
+## API
+
+| Call | Returns | Meaning |
+| --- | --- | --- |
+| `Manina(d, api_key=None, min_present=None, llm=None)` | | Wraps a uiautomator2 device. |
+| `m.locate(description, min_present=None)` | `Hit` or `None` | Look once. |
+| `m.wait(description, timeout=10)` | `Hit` or `None` | Look until it shows up or `timeout` seconds pass. |
+| `m.exists(description, timeout=0)` | `bool` | Is it on screen (optionally waiting). |
+| `m.click(description, timeout=0)` / `m.tap(...)` | `Hit` | Find and tap the center. Raises `ElementNotFoundError` if absent. |
+| `m.last` | `Hit` | The last result, including `on_screen=False` ones, for debugging. |
+
+A `Hit` has `center` `(x, y)`, `box` / `bounds` `(left, top, right, bottom)` in device pixels (the coordinates `d.click` takes), `on_screen`, `present_prob`, `confidence`, `id` (the locate call's id), `ms` (screenshot, locate and server time) and `click()`.
+
+The screenshot is shrunk to a 540 px wide JPEG before upload and the box is scaled back, in portrait or landscape. API errors raise `LocateError` with the HTTP status and a plain reason (401 bad key, 402 out of credit, 503 busy; 503 is retried 3 times).
+
+## Writing good descriptions
+
+- Name what you see: `"blue Continue button"`, `"Settings gear icon top right"`.
+- When two controls share a label, add a landmark: `"Home icon in the bottom navigation bar"`.
+- Any language works: `"登录按钮"`.
+
+## Settings
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `MANINA_API_KEY` | unset | API key (or pass `api_key=`). |
+| `MANINA_MIN_PRESENT` | `0.5` | Threshold for "on screen". Raise it (0.6 to 0.7) where a wrong tap is costly. |
+| `MANINA_LLM` | `https://llm.manina.ai` | API base URL. |
+
+## Measured on a real phone
+
+Redmi Note 11 5G (Android 13), 2026-12-06. Full report with every screenshot: **[docs/test-report.md](https://github.com/Manina-AI/uiautomator2-manina/blob/main/docs/test-report.md)**.
+
+- **16 targets, Manina right on 16.** A selector written from `d.dump_hierarchy()` was right on 4, **wrong on 2** and impossible on 10.
+- The two wrong ones: a 《User Agreement》 link inside a sentence opened the Privacy Policy; a WebView link merged with its header was tapped in the middle.
+- Speed: median 0.8 s per tap (screenshot 0.3 s, locate round trip 0.5 s, model 0.1 s).
+- Where it does not help: text and tabs in Flutter apps and well-labelled native screens (27 of 28 system-app targets were reachable by a selector). Use selectors there.
+
+| Before | After |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/Manina-AI/uiautomator2-manina/main/docs/before.png" width="240"> | <img src="https://raw.githubusercontent.com/Manina-AI/uiautomator2-manina/main/docs/after.png" width="240"> |
+
+## Links
+
+- Model, Playground and pricing: [manina.ai/llm](https://manina.ai/llm)
+- Locate API reference: [manina.ai/docs/api-locate](https://manina.ai/docs/api-locate)
+- Appium version: [appium-manina-plugin](https://www.npmjs.com/package/appium-manina-plugin)
+
+MIT License.
