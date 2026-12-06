@@ -11,9 +11,11 @@ m = Manina(d)
 m.click("blue Login button")
 ```
 
-The plugin takes a screenshot with `d.screenshot()`, asks the [Manina](https://manina.ai/llm) phone-use model where the element is, and taps it with `d.click(x, y)`.
+The plugin takes a screenshot with `d.screenshot()`, asks the [Manina](https://manina.ai/llm?ref=gh-uiautomator2) phone-use model where the element is, and taps it with `d.click(x, y)`.
 
 <p align="center"><img src="https://raw.githubusercontent.com/Manina-AI/uiautomator2-manina/main/docs/demo.gif" width="270" alt="Settings and Calculator driven by description"></p>
+
+**Try the model in your browser:** [Manina Playground](https://manina.ai/llm?ref=gh-uiautomator2), no install needed.
 
 ## Why
 
@@ -100,9 +102,31 @@ Redmi Note 11 5G (Android 13), 2026-12-06. Full report with every screenshot: **
 | --- | --- |
 | <img src="https://raw.githubusercontent.com/Manina-AI/uiautomator2-manina/main/docs/before.png" width="240"> | <img src="https://raw.githubusercontent.com/Manina-AI/uiautomator2-manina/main/docs/after.png" width="240"> |
 
+## FAQ
+
+### How do I tap an element that uiautomator2 can't find?
+
+When `d(text=...)`, `resourceId` or XPath can't reach a target, describe it instead: `Manina(d).click("close icon top right")`. The plugin sends `d.screenshot()` to a vision model and taps the returned position with `d.click(x, y)`.
+
+### Can uiautomator2 click inside a WebView, canvas or chart?
+
+With this plugin, yes. In our test it tapped merged WebView links, an ECharts pie slice and canvas game pieces that a selector could not reach ([test report](https://github.com/Manina-AI/uiautomator2-manina/blob/main/docs/test-report.md)).
+
+### Does it help with Flutter apps?
+
+Partly. In the Flutter apps we tested, text and tabs are exposed and selectors work; icon-only buttons without a semantics label are not, and Manina taps those.
+
+### How is it different from `d.image` / OpenCV template matching?
+
+Template matching needs a reference image, breaks when size, theme or language change, and can report a high score for an image that is not on screen. Here you write a sentence, and the model reports whether the element is present.
+
+### What does it cost, and what leaves the device?
+
+$0.30 per 1,000 calls, and new accounts get $1 of free credit. Each call uploads one screenshot, shrunk to 540 px wide. Try the model in your browser first: [Manina Playground](https://manina.ai/llm?ref=gh-uiautomator2).
+
 ## Links
 
-- Model, Playground and pricing: [manina.ai/llm](https://manina.ai/llm)
+- Model, Playground and pricing: [manina.ai/llm](https://manina.ai/llm?ref=gh-uiautomator2)
 - Locate API reference: [manina.ai/docs/api-locate](https://manina.ai/docs/api-locate)
 - Appium version: [appium-manina-plugin](https://www.npmjs.com/package/appium-manina-plugin)
 

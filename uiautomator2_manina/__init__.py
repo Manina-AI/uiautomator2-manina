@@ -19,7 +19,7 @@ from typing import Optional, Tuple
 
 import requests
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = ["Manina", "Hit", "LocateError", "ElementNotFoundError", "SignedOutError"]
 
 UA = "uiautomator2-manina/" + __version__

@@ -4,14 +4,14 @@ build-backend = "hatchling.build"
 
 [project]
 name = "uiautomator2-manina"
-version = "0.1.0"
+version = "0.1.1"
 description = "Find and tap Android elements in uiautomator2 by describing them in plain language (Manina vision API)."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.8"
 authors = [{ name = "Manina AI" }]
-keywords = ["uiautomator2", "android", "automation", "testing", "vision", "flutter", "manina"]
+keywords = ["uiautomator2", "android", "automation", "testing", "test-automation", "mobile-testing", "ai", "llm", "computer-vision", "gui-grounding", "webview", "flutter", "manina"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Operating System :: OS Independent",
@@ -23,7 +23,7 @@ dependencies = ["uiautomator2", "requests"]
 test = ["pytest"]
 
 [project.urls]
-Homepage = "https://manina.ai/llm"
+Homepage = "https://manina.ai/llm?ref=pypi-uiautomator2"
 "API keys" = "https://manina.ai/account/api-keys"
 "Locate API" = "https://manina.ai/docs/api-locate"
 

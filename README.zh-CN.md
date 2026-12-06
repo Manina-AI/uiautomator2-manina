@@ -11,9 +11,11 @@ m = Manina(d)
 m.click("蓝色的登录按钮")
 ```
 
-插件用 `d.screenshot()` 截一张图，让 [Manina](https://manina.ai/llm) 手机操作模型找出元素位置，再用 `d.click(x, y)` 点击。
+插件用 `d.screenshot()` 截一张图，让 [Manina](https://manina.ai/llm?ref=gh-uiautomator2) 手机操作模型找出元素位置，再用 `d.click(x, y)` 点击。
 
 <p align="center"><img src="docs/demo.gif" width="270" alt="用描述操作设置和计算器"></p>
+
+**先在浏览器里试模型：** [Manina Playground](https://manina.ai/llm?ref=gh-uiautomator2)，不用安装。
 
 ## 为什么
 
@@ -100,9 +102,31 @@ Redmi Note 11 5G（Android 13），2026-12-06。完整报告和每张截图：**
 | --- | --- |
 | <img src="docs/before.png" width="240"> | <img src="docs/after.png" width="240"> |
 
+## 常见问题
+
+### uiautomator2 找不到的元素，怎么点？
+
+`d(text=...)`、`resourceId`、XPath 都够不到时，改成描述它：`Manina(d).click("右上角的关闭图标")`。插件把 `d.screenshot()` 发给视觉模型，再用 `d.click(x, y)` 点返回的位置。
+
+### uiautomator2 能点 WebView、画布、图表里的东西吗？
+
+用这个插件可以。我们实测点中了 WebView 里被合并的链接、ECharts 饼图的扇区、画布小游戏里的元素，这些选择器都够不到（[测试报告](https://github.com/Manina-AI/uiautomator2-manina/blob/main/docs/test-report.zh-CN.md)）。
+
+### 对 Flutter App 有用吗？
+
+部分有用。测过的 Flutter App 里文字和标签栏都暴露了节点，选择器能用；没加语义标签的纯图标按钮找不到，这些交给 Manina。
+
+### 和 `d.image`、OpenCV 模板匹配有什么区别？
+
+模板匹配要准备参考图，尺寸、主题、语言一变就失效，图片不在屏幕上时也可能报出高分。这里写一句话就行，模型还会告诉你元素在不在屏幕上。
+
+### 多少钱？什么数据会离开手机？
+
+每 1,000 次调用 $0.30，新账户送 $1 免费额度。每次调用上传一张截图，缩到 540 像素宽。可以先在浏览器里试模型：[Manina Playground](https://manina.ai/llm?ref=gh-uiautomator2)。
+
 ## 链接
 
-- 模型、Playground 和价格：[manina.ai/llm](https://manina.ai/llm)
+- 模型、Playground 和价格：[manina.ai/llm](https://manina.ai/llm?ref=gh-uiautomator2)
 - 定位 API 文档：[manina.ai/docs/api-locate](https://manina.ai/docs/api-locate)
 - Appium 版：[appium-manina-plugin](https://www.npmjs.com/package/appium-manina-plugin)
 
