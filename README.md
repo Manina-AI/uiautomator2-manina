@@ -36,7 +36,7 @@ Describe what you see instead. Where a selector already works, keep using it: it
    pip install uiautomator2-manina
    ```
 
-2. Get an API key at [manina.ai/account/api-keys](https://manina.ai/account/api-keys) (new accounts get $1 of free credit) and set it
+2. Get an API key at [manina.ai/account/api-keys](https://manina.ai/account/api-keys) (API keys use prepaid credit, top-ups from $5; new accounts get $0.50 of free credit in the web Playground) and set it
 
    ```sh
    export MANINA_API_KEY=...
@@ -122,7 +122,7 @@ Template matching needs a reference image, breaks when size, theme or language c
 
 ### What does it cost, and what leaves the device?
 
-$0.30 per 1,000 calls, and new accounts get $1 of free credit. Each call uploads one screenshot, shrunk to 540 px wide. Try the model in your browser first: [Manina Playground](https://manina.ai/llm?ref=gh-uiautomator2).
+$0.30 per 1,000 calls. API keys use prepaid credit (top-ups from $5; new accounts get $0.50 of free credit in the web Playground). Each call uploads one screenshot, shrunk to 540 px wide. Try the model in your browser first: [Manina Playground](https://manina.ai/llm?ref=gh-uiautomator2).
 
 ## Links
 

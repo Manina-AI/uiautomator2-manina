@@ -36,7 +36,7 @@ uiautomator2 的选择器（`text`、`resourceId`、`description`、XPath）只�
    pip install uiautomator2-manina
    ```
 
-2. 在 [manina.ai/account/api-keys](https://manina.ai/account/api-keys) 创建 API key（新账户送 $1 免费额度），设置好
+2. 在 [manina.ai/account/api-keys](https://manina.ai/account/api-keys) 创建 API key（API key 用预充值额度，$5 起充；网页 Playground 新账户送 $0.50 免费额度），设置好
 
    ```sh
    export MANINA_API_KEY=...
@@ -122,7 +122,7 @@ Redmi Note 11 5G（Android 13），2026-12-06。完整报告和每张截图：**
 
 ### 多少钱？什么数据会离开手机？
 
-每 1,000 次调用 $0.30，新账户送 $1 免费额度。每次调用上传一张截图，缩到 540 像素宽。可以先在浏览器里试模型：[Manina Playground](https://manina.ai/llm?ref=gh-uiautomator2)。
+每 1,000 次调用 $0.30。API key 用预充值额度（$5 起充；网页 Playground 新账户送 $0.50 免费额度）。每次调用上传一张截图，缩到 540 像素宽。可以先在浏览器里试模型：[Manina Playground](https://manina.ai/llm?ref=gh-uiautomator2)。
 
 ## 链接
 
