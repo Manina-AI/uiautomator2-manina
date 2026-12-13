@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "uiautomator2-manina"
-version = "0.1.1"
+version = "0.1.2"
 description = "Find and tap Android elements in uiautomator2 by describing them in plain language (Manina vision API)."
 readme = "README.md"
 license = "MIT"
