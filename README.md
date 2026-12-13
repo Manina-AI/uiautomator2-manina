@@ -2,6 +2,8 @@
 
 English | [简体中文](https://github.com/Manina-AI/uiautomator2-manina/blob/main/README.zh-CN.md)
 
+**[Try Manina-4B in browser → manina.ai/llm](https://manina.ai/llm?utm_source=github&utm_medium=readme&utm_content=uiautomator2-manina)**
+
 Find and tap Android elements in [uiautomator2](https://github.com/openatx/uiautomator2) by describing them in plain language:
 
 ```python
@@ -16,6 +18,20 @@ The plugin takes a screenshot with `d.screenshot()`, asks the [Manina](https://m
 <p align="center"><img src="https://raw.githubusercontent.com/Manina-AI/uiautomator2-manina/main/docs/demo.gif" width="270" alt="Settings and Calculator driven by description"></p>
 
 **Try the model in your browser:** [Manina Playground](https://manina.ai/llm?ref=gh-uiautomator2), no install needed.
+
+## Quickstart: locate an element in 5 lines
+
+Get an API key at [manina.ai/llm](https://manina.ai/llm?utm_source=github&utm_medium=readme&utm_content=uiautomator2-manina), then send a screenshot and a plain-language target to `POST /v1/locate`:
+
+```python
+import base64, requests
+img = base64.b64encode(open("screenshot.png", "rb").read()).decode()
+r = requests.post("https://llm.manina.ai/v1/locate", json={"image": img, "text": "blue Login button"},
+                  headers={"Authorization": "Bearer hsk_live_..."}).json()
+print(r["point"] if r["on_screen"] else "not on screen")  # {'x': 1203, 'y': 330}
+```
+
+`point` is the tap point in the pixels of the screenshot you sent; don't tap when `on_screen` is `false`. $0.0003 per answered call, errors free, $0.10 signup credit. Full reference: [Locate API](https://manina.ai/docs/api-locate).
 
 ## Why
 
@@ -95,7 +111,7 @@ Redmi Note 11 5G (Android 13), 2026-12-06. Full report with every screenshot: **
 
 - **16 targets, Manina right on 16.** A selector written from `d.dump_hierarchy()` was right on 4, **wrong on 2** and impossible on 10.
 - The two wrong ones: a 《User Agreement》 link inside a sentence opened the Privacy Policy; a WebView link merged with its header was tapped in the middle.
-- Speed: median 0.8 s per tap (screenshot 0.3 s, locate round trip 0.5 s, model 0.1 s).
+- Speed: median 0.8 s per tap (screenshot 0.3 s, locate round trip 0.5 s, model 100~300 ms).
 - Where it does not help: text and tabs in Flutter apps and well-labelled native screens (27 of 28 system-app targets were reachable by a selector). Use selectors there.
 
 | Before | After |

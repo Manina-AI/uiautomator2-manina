@@ -2,6 +2,8 @@
 
 [English](README.md) | 简体中文
 
+**[浏览器在线试玩 Manina-4B → manina.ai/llm](https://manina.ai/llm?utm_source=github&utm_medium=readme&utm_content=uiautomator2-manina)**
+
 在 [uiautomator2](https://github.com/openatx/uiautomator2) 里用一句话描述来找并点击安卓元素：
 
 ```python
@@ -16,6 +18,20 @@ m.click("蓝色的登录按钮")
 <p align="center"><img src="docs/demo.gif" width="270" alt="用描述操作设置和计算器"></p>
 
 **先在浏览器里试模型：** [Manina Playground](https://manina.ai/llm?ref=gh-uiautomator2)，不用安装。
+
+## 快速上手：5 行代码定位一个元素
+
+先在 [manina.ai/llm](https://manina.ai/llm?utm_source=github&utm_medium=readme&utm_content=uiautomator2-manina) 拿一个 API key，再把截图和一句话描述的目标发给 `POST /v1/locate`：
+
+```python
+import base64, requests
+img = base64.b64encode(open("screenshot.png", "rb").read()).decode()
+r = requests.post("https://llm.manina.ai/v1/locate", json={"image": img, "text": "蓝色的登录按钮"},
+                  headers={"Authorization": "Bearer hsk_live_..."}).json()
+print(r["point"] if r["on_screen"] else "不在屏幕上")  # {'x': 1203, 'y': 330}
+```
+
+`point` 是点击位置，单位是你发送的截图的像素；`on_screen` 为 `false` 时不要点。每次成功应答 $0.0003，出错不收费，注册送 $0.10 额度。完整说明：[Locate API](https://manina.ai/zh/docs/api-locate)。
 
 ## 为什么
 
@@ -95,7 +111,7 @@ Redmi Note 11 5G（Android 13），2026-12-06。完整报告和每张截图：**
 
 - **16 个目标，Manina 全部点对。** 照 `d.dump_hierarchy()` 写的选择器点对 4 个，**点错 2 个**，无法定位 10 个。
 - 点错的两个：句子里的《用户协议》链接打开了《隐私政策》；WebView 里和标题合并的链接被点到了中间。
-- 速度：每次点击中位数 0.8 秒（截图 0.3 秒，定位往返 0.5 秒，模型 0.1 秒）。
+- 速度：每次点击中位数 0.8 秒（截图 0.3 秒，定位往返 0.5 秒，模型 100~300 ms）。
 - 帮不上忙的地方：Flutter App 里的文字和标签栏、标注良好的原生页面（系统 App 的 28 个目标里 27 个选择器能直接找到）。这些地方用选择器。
 
 | 点击前 | 点击后 |
