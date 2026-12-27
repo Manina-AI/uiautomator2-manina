@@ -35,7 +35,8 @@ class SignedOutError(Exception):
     def __init__(self):
         super().__init__(
             "Manina: no API key. Set MANINA_API_KEY or pass Manina(d, api_key=...). "
-            "Get one (new accounts get $1 of free credit) at https://manina.ai/account/api-keys"
+            "Get one at https://manina.ai/account/api-keys (prepaid credit, top-ups from $10; "
+            "an eligible account's $0.10 signup credit is spent first)"
         )
 
 
